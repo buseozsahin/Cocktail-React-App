@@ -1,10 +1,20 @@
-function Header() {
+function Header({ onHomeClick }) {
   return (
     <header>
       <nav>
         <ul>
-          <li><a href="#">HOME</a></li>
-          <li><a href ="#">EXPLORE</a></li>
+          <li>
+            <a
+              href="#"
+              onClick={(e) => {
+                e.preventDefault();
+                onHomeClick();
+              }}
+            >
+              HOME
+            </a>
+          </li>
+          <li><a href="#">EXPLORE</a></li>
           <li><a href="#">ABOUT</a></li>
         </ul>
       </nav>

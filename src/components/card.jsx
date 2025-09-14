@@ -1,8 +1,13 @@
-function CocktailCard({ name, img }) {
+function CocktailCard({ name, img, onClick }) {
   return (
-    <div className="card">
-      <img src={img} alt={name} className="card-img" height="170" weight="170"/>
-      <p className="card-name">{name}</p>
+    <div className="card" onClick={onClick} style={{ cursor: "pointer", width: "170px" }}>
+      <img
+        src={img}
+        alt={name}
+        className="card-img img-fluid"
+        style={{ height: "170px", width: "170px" }}
+      />
+      <p className="card-name text-center mt-2">{name}</p>
     </div>
   );
 }

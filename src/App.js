@@ -1,16 +1,28 @@
-import logo from './logo.svg';
 import './App.css';
 import CocktailCarousel from './components/Carousel-Menu';
 import Menu from './components/Menu';
 import RecipeSubmission from './components/RecipeSubmission';
+import CocktailRecipe from './components/Cocktail-Detail';
+import React, { useState } from "react";
+import Header from './components/Header';
+import 'bootstrap/dist/css/bootstrap.min.css';
 
 function App() {
+const [selectedCocktail, setSelectedCocktail] = useState(null);
+
   return (
     <div>
-      <h1>Test Cocktail</h1>
-      <Menu/>
-      <CocktailCarousel />
-      <RecipeSubmission />
+      <Header onHomeClick={() => setSelectedCocktail(null)} />
+
+      {!selectedCocktail ? (
+        <>
+          <Menu />
+          <CocktailCarousel onSelectCocktail={setSelectedCocktail} />
+          <RecipeSubmission />
+        </>
+      ) : (
+        <CocktailRecipe cocktail={selectedCocktail} />
+      )}
     </div>
   );
 }
